@@ -1,16 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Detail</title>
 </head>
+
 <body>
-    <h1>Customer Detail</h1>
-    <p>Customer Number: <%= customer.customerNumber %></p>
-    <p>Customer Name: <%= customer.customerName %></p>  
-    <p>Contact Last Name: <%= customer.contactLastName %></p>
-    <p>Contact First Name: <%= customer.contactFirstName %></p>
-    <p>Phone: <%= customer.phone %></p>                 
+    <% if (!customer) { %>
+        <p>Customer not found.</p>
+    <% } else { %>
+            <h1>Customer Detail</h1>
+            <p>Customer Number: <%= customer?.customerNumber %>
+            </p>
+            <p>Customer Name: <%= customer?.customerName %>
+            </p>
+            <p>Contact Last Name: <%= customer?.contactLastName %>
+            </p>
+            <p>Contact First Name: <%= customer?.contactFirstName %>
+            </p>
+            <p>Phone: <%= customer?.phone %>
+            </p>
+            <% } %>
 </body>
+
 </html>
