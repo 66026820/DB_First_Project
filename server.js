@@ -9,6 +9,11 @@ app.get('/', (req, res) => {
     res.render('index', { name: myname });
 });
 
+app.get('/customers', async (req, res) => {
+    const [row] = await pool.query('SELECT * FROM customers');
+    res.json({ customers: row });
+});
+
 app.get('/customers/:customerNumber', async (req, res) => {
     const customerNumber = req.params.customerNumber;
     const cmd = 'SELECT * FROM customers WHERE customerNumber = ?'
